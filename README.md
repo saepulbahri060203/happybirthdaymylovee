@@ -74,6 +74,17 @@ Agar video, musik, dan semua fitur browser berjalan optimal (tidak dibatasi `fil
 
 ---
 
+## Cara Upload ke GitHub Pages (Penting!)
+
+Agar `css/style.css`, `js/`, dan `assets/` tidak error **404** di GitHub Pages (misal `https://username.github.io/happybirthdaymylovee/`):
+
+1. Buka repository GitHub kamu → klik **Add file → Upload files**.
+2. **Jangan** memakai tombol *"choose your files"* lalu memilih file satu per satu dari dalam subfolder (karena itu akan membuang folder `css/`, `js/`, `assets/` dan meletakkan semua file di root).
+3. Sebaliknya, buka folder `indri-birthday-surprise` di Windows Explorer, pilih **semua isi folder ini** (`index.html`, `.nojekyll`, `README.md`, dan folder `css`, `js`, `assets`), lalu **seret (drag & drop) langsung** ke area upload GitHub.
+4. Pastikan di daftar upload GitHub terlihat path berfolder seperti `css/style.css`, `js/config.js`, `js/script.js`, `assets/images/...`, dan `assets/music/sometimes-i-wish.mp3`, lalu klik **Commit changes**.
+
+---
+
 ## Cara Hosting GRATIS ke Netlify
 
 ### Cara 1: Drag & Drop (Paling Cepat, Tanpa Coding Git)

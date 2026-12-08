@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#281632"/>
+      <stop offset="65%" stop-color="#120b18"/>
+      <stop offset="100%" stop-color="#07050a"/>
+    </radialGradient>
+    <linearGradient id="pinkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8fab"/>
+      <stop offset="50%" stop-color="#e5a9a2"/>
+      <stop offset="100%" stop-color="#f7e3a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="364" height="364" rx="18" fill="none" stroke="url(#pinkGold)" stroke-opacity="0.42" stroke-width="1.5"/>
+  <rect x="28" y="28" width="344" height="344" rx="12" fill="none" stroke="#f7e3a1" stroke-opacity="0.18" stroke-dasharray="5 6"/>
+  <circle cx="80" cy="84" r="2.2" fill="#f7e3a1" opacity="0.65"/>
+  <circle cx="320" cy="96" r="2.5" fill="#ff8fab" opacity="0.7"/>
+  <circle cx="96" cy="312" r="2" fill="#ff8fab" opacity="0.55"/>
+  <circle cx="310" cy="306" r="2.4" fill="#f7e3a1" opacity="0.6"/>
+  <text x="200" y="142" text-anchor="middle" font-size="56" fill="url(#pinkGold)">✦</text>
+  <text x="200" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#f7e3a1">MEMORY 05</text>
+  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#fff4f7">Foto Kenangan #5</text>
+  <text x="200" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#cbbdc5">Candid kesayangan</text>
+  <text x="200" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e5a9a2" opacity="0.85">Ganti dengan fotomu di assets/images/</text>
+</svg>

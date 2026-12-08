@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd6e4" />
+  <title>Happy Birthday, My Dearest Indri ✨</title>
+  <meta
+    name="description"
+    content="A pink romantic luxury birthday surprise crafted with love for Indri Awalia — Chapter 21."
+  />
+
+  <!-- Fonts: Luxury Serif + Clean Modern Sans + Romantic Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Background Particles, Floating Hearts & Rose Petals -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Fireworks, Pink & Gold Confetti, Roses & Flying Hearts Layer -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Pink, Rose Gold & Warm Cream Ambient Glow Orbs -->
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-mid-right" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-center" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. OPENING SURPRISE SCREEN
+       ===================================================================== -->
+  <section id="opening-screen" class="opening-screen" aria-label="Pembukaan Kejutan">
+    <div class="opening-sparkles" aria-hidden="true">
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">♥</span>
+      <span class="sparkle s3">❀</span>
+      <span class="sparkle s4">✦</span>
+      <span class="sparkle s5">♥</span>
+      <span class="sparkle s6">✿</span>
+      <span class="sparkle s7">♡</span>
+      <span class="sparkle s8">❀</span>
+    </div>
+
+    <div class="opening-card">
+      <div class="opening-floral-top" aria-hidden="true">✿ ♥ ✿</div>
+      <div class="opening-badge" id="opening-badge">Special Surprise • 9 Desember 2005</div>
+
+      <!-- 3D Pink Luxury Gift Box -->
+      <div class="gift-stage" id="gift-stage" role="button" tabindex="0" aria-label="Kotak Hadiah 3D">
+        <div class="gift-aura" aria-hidden="true"></div>
+        <div class="gift-box-3d" id="gift-box-3d">
+          <!-- Lid -->
+          <div class="gift-lid">
+            <div class="lid-top">
+              <div class="ribbon-cross-v"></div>
+              <div class="ribbon-cross-h"></div>
+            </div>
+            <div class="lid-front"></div>
+            <div class="lid-back"></div>
+            <div class="lid-left"></div>
+            <div class="lid-right"></div>
+            <div class="gift-bow" aria-hidden="true">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+          </div>
+          <!-- Base -->
+          <div class="gift-base">
+            <div class="base-face base-front"><span class="ribbon-v"></span></div>
+            <div class="base-face base-back"><span class="ribbon-v"></span></div>
+            <div class="base-face base-left"><span class="ribbon-v"></span></div>
+            <div class="base-face base-right"><span class="ribbon-v"></span></div>
+            <div class="base-face base-bottom"></div>
+            <div class="gift-inner-glow"></div>
+          </div>
+        </div>
+        <div class="gift-shadow" aria-hidden="true"></div>
+      </div>
+
+      <h1 class="opening-title" id="opening-headline">
+        Hey, Sayang! I Have Something Sweet For You...
+      </h1>
+      <p class="opening-subtitle" id="opening-subtext">
+        A little pink luxury surprise crafted specially for Indri Awalia.
+      </p>
+
+      <button type="button" id="open-surprise-btn" class="btn-luxury btn-open-surprise">
+        <span class="btn-glow-ring" aria-hidden="true"></span>
+        <span class="btn-icon" aria-hidden="true">🎁</span>
+        <span class="btn-label" id="open-btn-label">Open Your Surprise</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FLOATING MUSIC BUTTON & TOP PROGRESS BAR
+       ===================================================================== -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <audio
+    id="bg-music"
+    src="assets/music/sometimes-i-wish.mp3"
+    preload="auto"
+    loop
+    playsinline
+  ></audio>
+
+  <div class="music-notice" id="music-notice" role="status" aria-live="polite" hidden></div>
+
+  <div class="music-fab-wrap" id="music-fab-wrap" hidden>
+    <div class="music-tooltip" id="music-tooltip">Sometimes I Wish — Picture This</div>
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="music-fab"
+      aria-label="Putar atau jeda musik latar"
+      aria-pressed="false"
+    >
+      <span class="music-ring" aria-hidden="true"></span>
+      <!-- Play icon + music note shown when paused -->
+      <span class="music-icon music-icon-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+        </svg>
+        <span class="music-state-badge" aria-hidden="true">▶</span>
+      </span>
+      <!-- Pause icon shown when playing -->
+      <span class="music-icon music-icon-pause" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </span>
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- Quick Section Navigation Pill (Desktop) -->
+  <nav class="floating-nav" id="floating-nav" aria-label="Navigasi Bagian" hidden>
+    <a href="#section-hero" class="nav-dot active" data-label="Birthday" aria-label="Happy Birthday"></a>
+    <a href="#section-memories" class="nav-dot" data-label="Memories" aria-label="Our Little Memories"></a>
+    <a href="#section-letter" class="nav-dot" data-label="Letter" aria-label="A Letter For My Sayang"></a>
+    <a href="#section-special" class="nav-dot" data-label="Special" aria-label="Why You Are Special"></a>
+    <a href="#section-moments" class="nav-dot" data-label="Moments" aria-label="Our Special Moments"></a>
+    <a href="#section-final" class="nav-dot" data-label="Surprise" aria-label="Final Surprise"></a>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN EXPERIENCE CONTENT
+       ===================================================================== -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+
+    <!-- 2. HAPPY BIRTHDAY HERO SECTION -->
+    <section id="section-hero" class="section section-hero">
+      <div class="hero-petals-decor" aria-hidden="true">
+        <span class="decor-bloom b1">❀</span>
+        <span class="decor-bloom b2">♥</span>
+        <span class="decor-bloom b3">✿</span>
+        <span class="decor-bloom b4">♡</span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-ornament reveal-item" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-rose">❀</span>
+          <span class="ornament-text" id="hero-main-greeting">Happy Birthday, My Dearest Indri</span>
+          <span class="ornament-rose">❀</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <!-- Animated Chapter 21 Crest -->
+        <div class="chapter-crest reveal-item">
+          <div class="chapter-ring outer" aria-hidden="true"></div>
+          <div class="chapter-ring inner" aria-hidden="true"></div>
+          <div class="chapter-content">
+            <span class="chapter-word">Chapter</span>
+            <span class="chapter-num" id="hero-chapter-num">21</span>
+            <span class="chapter-date" id="hero-birthdate">9 Desember 2005</span>
+          </div>
+        </div>
+
+        <h2 class="hero-title reveal-item" id="hero-title">
+          Happy Birthday, Indri Awalia!
+        </h2>
+        <p class="hero-subtitle reveal-item" id="hero-subtitle">
+          My Favorite Girl, My Sayang
+        </p>
+
+        <!-- Typing Wishes Card -->
+        <div class="hero-typing-card reveal-item">
+          <div class="card-corner tl" aria-hidden="true"></div>
+          <div class="card-corner tr" aria-hidden="true"></div>
+          <div class="card-corner bl" aria-hidden="true"></div>
+          <div class="card-corner br" aria-hidden="true"></div>
+
+          <div class="typing-header">
+            <span class="typing-dot pink"></span>
+            <span class="typing-dot gold"></span>
+            <span class="typing-dot rose"></span>
+            <span class="typing-label">Birthday Wishes For Sayang</span>
+          </div>
+
+          <p class="hero-typing-text" aria-live="polite">
+            <span id="hero-typed-output"></span><span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-mini-quote" id="hero-mini-quote"></p>
+        </div>
+
+        <div class="hero-actions reveal-item">
+          <a href="#section-memories" class="btn-luxury btn-primary-gold">
+            <span>Lihat Kenangan Kita</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR LITTLE MEMORIES (FEATURED + SCRAPBOOK POLAROID GALLERY) -->
+    <section id="section-memories" class="section section-memories">
+      <div class="section-floral-accents" aria-hidden="true">
+        <span class="floral-float f1">✿</span>
+        <span class="floral-float f2">♥</span>
+        <span class="floral-float f3">❀</span>
+        <span class="floral-float f4">♡</span>
+      </div>
+
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">♥ Scrapbook Gallery ✿</span>
+          <h2 class="section-title">Our Little Memories</h2>
+          <p class="section-desc">
+            Potongan momen manis, lucu, dan paling berkesan berdua yang selalu bikin senyum setiap kali dilihat lagi.
+          </p>
+        </header>
+
+        <!-- Featured Large Main Photo -->
+        <div class="memories-featured-wrap" id="memories-featured"></div>
+
+        <!-- Scrapbook Polaroid Grid -->
+        <div class="scrapbook-grid" id="memories-grid">
+          <!-- Polaroid cards rendered dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. A LETTER FOR MY SAYANG (PINK 3D ENVELOPE + ROSE GOLD HEART SEAL + CREAM LETTER) -->
+    <section id="section-letter" class="section section-letter">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Heartfelt Words</span>
+          <h2 class="section-title">A Letter For My Sayang</h2>
+          <p class="section-desc" id="letter-prompt">
+            Ketuk amplop pink ini untuk membuka surat cinta
+          </p>
+        </header>
+
+        <div class="envelope-stage reveal-item">
+          <div
+            class="envelope-3d"
+            id="envelope-3d"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Buka amplop surat cinta untuk Indri"
+          >
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-preview">
+              <span>My Dearest Indri ♥</span>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+
+            <!-- Rose Gold Heart-Shaped Wax Seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <svg class="seal-heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <defs>
+                  <linearGradient id="roseGoldSealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fbe0d8" />
+                    <stop offset="42%" stop-color="#e5a9a2" />
+                    <stop offset="78%" stop-color="#c97b77" />
+                    <stop offset="100%" stop-color="#f2d675" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M50 86 C50 86 8 59 8 30 C8 15 20 5 34 5 C43 5 48 10 50 15 C52 10 57 5 66 5 C80 5 92 15 92 30 C92 59 50 86 50 86 Z"
+                  fill="url(#roseGoldSealGrad)"
+                  stroke="#fff5ee"
+                  stroke-width="3"
+                />
+              </svg>
+              <span class="seal-text" id="envelope-stamp">For Indri</span>
+            </div>
+          </div>
+
+          <p class="envelope-hint" id="envelope-hint">
+            Tap to open your love letter ✨
+          </p>
+
+          <!-- Expanded Cream Luxury Letter Sheet -->
+          <article class="love-letter-sheet" id="love-letter-sheet" hidden aria-live="polite">
+            <div class="letter-paper-header">
+              <span class="letter-rose-mark" aria-hidden="true">❀ ♥ ❀</span>
+              <span class="letter-date-badge">9 Desember • For Indri Awalia</span>
+            </div>
+
+            <h3 class="letter-greeting" id="letter-greeting"></h3>
+            <div class="letter-body" id="letter-body"></div>
+
+            <div class="letter-footer" id="letter-footer" hidden>
+              <p class="letter-closing" id="letter-closing"></p>
+              <p class="letter-signature" id="letter-signature"></p>
+            </div>
+
+            <div class="letter-controls">
+              <button type="button" id="letter-skip-btn" class="btn-letter-util">
+                Tampilkan Semua
+              </button>
+              <button type="button" id="letter-replay-btn" class="btn-letter-util">
+                Ketik Ulang
+              </button>
+              <button type="button" id="letter-close-btn" class="btn-letter-util">
+                Tutup Amplop
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY YOU ARE SPECIAL -->
+    <section id="section-special" class="section section-special">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Little Things I Adore</span>
+          <h2 class="section-title">Why You Are Special</h2>
+          <p class="section-desc">
+            Hal-hal kecil tentang kamu yang selalu sukses bikin aku bersyukur punya kamu, Sayang.
+          </p>
+        </header>
+
+        <div class="reasons-grid" id="reasons-grid">
+          <!-- Reason cards rendered dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OUR SPECIAL MOMENTS (TIMELINE) -->
+    <section id="section-moments" class="section section-moments">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Memory Timeline</span>
+          <h2 class="section-title">Our Special Moments</h2>
+          <p class="section-desc">
+            Jejak cerita manis kita berdua yang selalu hangat untuk diingat dan dirayakan bersama.
+          </p>
+        </header>
+
+        <div class="timeline" id="moments-timeline">
+          <!-- Timeline cards rendered dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL SURPRISE -->
+    <section id="section-final" class="section section-final">
+      <div class="container">
+        <div class="final-card reveal-item">
+          <div class="final-roses" aria-hidden="true">🌹 ✿ ♥ ✿ 🌹</div>
+          <span class="final-badge" id="final-badge">With All My Love</span>
+
+          <h2 class="final-line-1" id="final-line-1">Happy Birthday, My Sayang!</h2>
+          <p class="final-line-2" id="final-line-2">I Hope All Your Dreams Come True.</p>
+          <p class="final-line-3" id="final-line-3">I Love You, Indri.</p>
+
+          <p class="final-note" id="final-note"></p>
+
+          <div class="final-actions">
+            <button type="button" id="celebrate-more-btn" class="btn-luxury btn-primary-pink">
+              <span aria-hidden="true">🎆</span>
+              <span id="celebrate-btn-label">Nyalakan Kembang Api</span>
+            </button>
+            <button type="button" id="replay-surprise-btn" class="btn-luxury btn-outline-gold">
+              <span aria-hidden="true">↺</span>
+              <span id="replay-btn-label">Ulangi Kejutan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer" aria-hidden="true">
+    <p>Made with ♥ exclusively for <strong>Indri Awalia</strong> • Chapter 21</p>
+  </footer>
+
+  <!-- POLAROID LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup foto">✕</button>
+      <div class="lightbox-polaroid">
+        <img src="" alt="" id="lightbox-img" />
+        <div class="lightbox-meta">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <h3 id="lightbox-caption"></h3>
+          <p id="lightbox-note"></p>
+          <button type="button" class="lightbox-edit-btn" id="lightbox-edit-btn">
+            ✎ Edit Caption Romantis
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT CAPTION MODAL -->
+  <div class="caption-modal" id="caption-modal" hidden role="dialog" aria-modal="true" aria-labelledby="caption-modal-title">
+    <div class="lightbox-backdrop" id="caption-modal-backdrop"></div>
+    <div class="caption-modal-dialog">
+      <h3 id="caption-modal-title">Edit Caption Kenangan ♥</h3>
+      <label class="caption-field">
+        <span>Judul / Caption Romantis</span>
+        <input type="text" id="edit-caption-input" maxlength="90" placeholder="Tulis caption manis..." />
+      </label>
+      <label class="caption-field">
+        <span>Catatan Kenangan</span>
+        <textarea id="edit-note-input" rows="3" maxlength="240" placeholder="Cerita singkat di balik foto ini..."></textarea>
+      </label>
+      <div class="caption-modal-actions">
+        <button type="button" class="btn-letter-util" id="edit-caption-reset">Reset Default</button>
+        <div class="caption-modal-right">
+          <button type="button" class="btn-letter-util" id="edit-caption-cancel">Batal</button>
+          <button type="button" class="btn-luxury btn-primary-pink btn-sm" id="edit-caption-save">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
